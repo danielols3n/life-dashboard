@@ -79,7 +79,7 @@ body {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font);
-  font-size: clamp(16px, 1.15vw, 21px);
+  font-size: clamp(16px, 2.1vmin, 22px);
   line-height: 1.45;
   font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
@@ -121,36 +121,6 @@ p {
   display: flex;
   align-items: center;
   gap: 12px;
-}
-
-/* Oversikten: vær til venstre, avganger og e-post til høyre */
-.overview {
-  flex: 1;
-  display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-  grid-template-rows: auto auto 1fr;
-  gap: var(--gap) calc(var(--gap) * 1.5);
-  align-items: start;
-}
-
-.overview > .weather {
-  grid-area: 1 / 1;
-}
-
-.overview > .calendar {
-  grid-area: 2 / 1 / span 2;
-}
-
-.overview > .transit {
-  grid-area: 1 / 2;
-}
-
-.overview > .waste {
-  grid-area: 2 / 2;
-}
-
-.overview > .mail {
-  grid-area: 3 / 2;
 }
 
 /* Sidene for hver widget */
@@ -233,7 +203,7 @@ p {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 44px;
+  min-height: 52px;
   padding: 0 18px;
   border-radius: 999px;
   color: var(--muted);
@@ -293,7 +263,7 @@ p {
 .subnav-link {
   display: inline-flex;
   align-items: center;
-  min-height: 40px;
+  min-height: 48px;
   padding: 0 16px;
   border: 1px solid var(--rule);
   border-radius: 999px;
@@ -323,7 +293,7 @@ p {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 40px;
+  min-height: 46px;
   padding: 0 14px;
   border: 1px solid var(--rule);
   border-radius: 999px;
@@ -344,8 +314,8 @@ p {
 .icon-button {
   display: inline-grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
   flex: none;
   border: 1px solid var(--rule);
   border-radius: 999px;
@@ -376,7 +346,7 @@ p {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 44px;
+  min-height: 52px;
   padding: 0 14px;
   border: 1px solid var(--rule);
   border-radius: 999px;
@@ -829,7 +799,7 @@ p {
 }
 
 .segmented button {
-  min-height: 38px;
+  min-height: 44px;
   padding: 0 14px;
   border: 0;
   border-radius: 999px;
@@ -847,7 +817,7 @@ p {
 }
 
 .time-input {
-  min-height: 44px;
+  min-height: 48px;
   padding: 0 12px;
   border: 1px solid var(--rule);
   border-radius: 12px;
@@ -1411,7 +1381,7 @@ a.msg-body:hover .msg-subject {
 }
 
 .map-card .stop-map-canvas {
-  height: min(70dvh, 720px);
+  height: max(260px, min(70dvh, 720px, 100dvh - 380px));
 }
 
 .stop-map-bar {
@@ -1501,17 +1471,8 @@ a.msg-body:hover .msg-subject {
 
 @media (max-width: 860px) {
   .shell {
-    padding: 16px 16px calc(96px + env(safe-area-inset-bottom));
+    padding: 16px 16px calc(104px + env(safe-area-inset-bottom));
     gap: 24px;
-  }
-
-  .overview {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 28px;
-  }
-
-  .overview > * {
-    grid-area: auto !important;
   }
 
   /* Navbaren blir en flytende fanelinje nederst, innen rekkevidde for tommelen */
@@ -1530,10 +1491,10 @@ a.msg-body:hover .msg-subject {
     flex-direction: column;
     justify-content: center;
     gap: 2px;
-    min-height: 54px;
+    min-height: 64px;
     padding: 0 4px;
     border-radius: 999px;
-    font-size: 0.72rem;
+    font-size: 0.82rem;
   }
 
   .nav-badge {
@@ -1621,62 +1582,62 @@ a.msg-body:hover .msg-subject {
   }
 
   .theme {
-    width: 44px;
+    width: 52px;
     padding: 0;
     justify-content: center;
   }
 }
 
-/* ---------- Kjøkkenskjermen (/kjokken) ----------
-  Laget for 10,1" touch på 800×1280 (stående) og 1280×800 (liggende), lest på under en meter.
-  Alt skaleres med vmin, den korteste skjermsiden, så samme mål gjelder begge veier.
-  Ingen rulling, ingen hover, store trykkflater, og ingen tunge effekter for Pi-en.
+/* ---------- Oversikten (/) ----------
+  Laget for touchskjermen på Pi-en, 10,1" på 800×1280 (stående) og 1280×800 (liggende),
+  lest på under en meter. Alt får plass uten å rulle og skaleres med vmin, den korteste
+  skjermsiden, så samme mål gjelder begge veier og på større skjermer.
+  Ingen hover, store trykkflater, og ingen tunge effekter for Pi-en.
 */
 
-.kitchen {
-  --k-gap: max(12px, 2vmin);
-  --k-radius: max(16px, 2.6vmin);
+.shell[data-overview] {
   height: 100dvh;
+  min-height: 0;
   overflow: hidden;
+}
+
+.home {
+  --k-gap: clamp(12px, 2vmin, 32px);
+  --k-radius: clamp(16px, 2.6vmin, 30px);
+  flex: 1;
+  min-height: 0;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto auto auto minmax(0, 1fr) auto auto;
-  grid-template-areas: "top" "weather" "transit" "calendar" "waste" "nav";
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  grid-template-areas: "weather" "transit" "calendar" "waste";
   gap: var(--k-gap);
-  padding: var(--k-gap);
-  font-size: max(15px, 2.5vmin);
+  font-size: clamp(15px, 2.5vmin, 30px);
   line-height: 1.3;
   user-select: none;
   -webkit-user-select: none;
+}
+
+.shell {
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
 }
 
-/* Ingen musepeker på touchskjerm */
-@media (hover: none) and (pointer: coarse) {
-  .kitchen,
-  .shell[data-kiosk] {
-    cursor: none;
-  }
+/* Kioskmodus på Pi-en: ingen musepeker */
+.shell[data-kiosk] {
+  cursor: none;
 }
 
-.k-top {
-  grid-area: top;
-  padding: 0 0.2em;
+/* Pi-en har ikke kraft til uskarphet bak dialoger */
+.shell[data-kiosk] .picker::backdrop {
+  backdrop-filter: none;
 }
 
-.kitchen .clock {
-  justify-content: space-between;
-  align-items: baseline;
+.shell[data-overview] .clock-time {
+  font-size: clamp(2.8rem, 7vmin, 6rem);
 }
 
-.kitchen .clock-time {
-  font-size: 4.6em;
-  font-weight: 300;
-}
-
-.kitchen .clock-date {
-  font-size: 1.35em;
+.shell[data-overview] .clock-date {
+  font-size: clamp(1.05rem, 2.4vmin, 1.8rem);
 }
 
 .k-card {
@@ -1693,10 +1654,15 @@ a.msg-body:hover .msg-subject {
   transition: transform 0.12s ease-out;
 }
 
-/* Tydelig respons når kortet trykkes */
+/* Tydelig respons når noe trykkes */
 .k-card:active,
-.k-nav-link:active {
+.nav-link:active,
+.subnav-link:active,
+.pick:active {
   transform: scale(0.985);
+}
+
+.k-card:active {
   background: var(--rule);
 }
 
@@ -1765,64 +1731,64 @@ a.msg-body:hover .msg-subject {
   font-weight: 650;
 }
 
-.kitchen .rain-now {
+.home .rain-now {
   margin-top: 0.5em;
   padding: 0.5em 0.8em;
   background: var(--bg);
 }
 
-.kitchen .rain-bars {
+.home .rain-bars {
   height: 1.4em;
 }
 
-.kitchen .lf-strip {
+.home .lf-strip {
   grid-template-columns: repeat(5, minmax(0, 1fr));
   margin-top: 0.6em;
   gap: 0.4em;
 }
 
-.kitchen .lf-cell {
+.home .lf-cell {
   padding: 0.4em 0.2em;
   background: var(--bg);
   gap: 0.15em;
 }
 
-.kitchen .lf-cell .weather-icon {
+.home .lf-cell .weather-icon {
   width: 2.2em;
   height: 2.2em;
 }
 
-.kitchen .lf-cell-day {
+.home .lf-cell-day {
   font-size: 0.85em;
 }
 
-.kitchen .lf-cell-rain {
+.home .lf-cell-rain {
   font-size: 0.75em;
 }
 
 /* Avganger: større linjeskilt og minutter som leses på avstand */
-.kitchen .dep {
+.home .dep {
   grid-template-columns: 3em minmax(0, 1fr) auto;
   gap: 0.7em;
   padding: 0.38em 0;
 }
 
-.kitchen .dep-line {
+.home .dep-line {
   min-height: 1.75em;
   font-size: 1.05em;
 }
 
-.kitchen .dep-to {
+.home .dep-to {
   font-size: 1.05em;
 }
 
-.kitchen .dep-to > :first-child {
+.home .dep-to > :first-child {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.kitchen .dep-when {
+.home .dep-when {
   font-size: 1.35em;
 }
 
@@ -1834,26 +1800,26 @@ a.msg-body:hover .msg-subject {
   mask-image: linear-gradient(to bottom, #000 calc(100% - 2.5em), transparent);
 }
 
-.kitchen .cal-day + .cal-day {
+.home .cal-day + .cal-day {
   margin-top: 0.5em;
 }
 
-.kitchen .cal-day-title {
+.home .cal-day-title {
   font-size: 0.8em;
 }
 
-.kitchen .cal-event {
+.home .cal-event {
   grid-template-columns: 4.6em 0.55em minmax(0, 1fr);
   gap: 0.6em;
   padding: 0.35em 0;
 }
 
-.kitchen .cal-dot {
+.home .cal-dot {
   width: 0.55em;
   height: 0.55em;
 }
 
-.kitchen .cal-text strong {
+.home .cal-text strong {
   font-weight: 600;
 }
 
@@ -1895,51 +1861,9 @@ a.msg-body:hover .msg-subject {
   min-width: 0;
 }
 
-.kitchen .waste-chip {
+.home .waste-chip {
   font-size: 0.8em;
   background: var(--bg);
-}
-
-/* Menyen nederst: store knapper innen rekkevidde */
-.k-nav {
-  grid-area: nav;
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: var(--k-gap);
-}
-
-.k-nav-link,
-.k-nav .theme {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.2em;
-  min-height: max(64px, 4em);
-  padding: 0.3em;
-  border: 0;
-  border-radius: var(--k-radius);
-  background: var(--board);
-  color: var(--ink);
-  font: inherit;
-  font-size: 0.85em;
-  font-weight: 650;
-  text-align: center;
-  text-decoration: none;
-}
-
-.k-nav .theme {
-  width: auto;
-  color: var(--muted);
-}
-
-/* Temaknappen skjuler teksten på smale skjermer ellers; her er det plass */
-.k-nav .theme span {
-  position: static;
-  width: auto;
-  height: auto;
-  overflow: visible;
-  clip-path: none;
 }
 
 /* Stående: fem avganger, så kalenderen får plass */
@@ -1947,28 +1871,18 @@ a.msg-body:hover .msg-subject {
   .k-transit .dep:nth-child(n + 6) {
     display: none;
   }
-
-  .kitchen .clock-time {
-    font-size: 4em;
-  }
 }
 
-.k-nav .theme svg {
-  width: 30px;
-  height: 30px;
-}
-
-/* Liggende (1280×800): vær og tømming til venstre, avganger og kalender til høyre */
+/* Liggende (1280×800 og bredere): vær og tømming til venstre, avganger og kalender til høyre */
 @media (orientation: landscape) {
-  .kitchen {
+  .home {
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    grid-template-rows: auto minmax(0, 1fr) auto;
     grid-template-areas:
-      "top transit"
       "weather transit"
       "weather calendar"
-      "waste nav";
-    font-size: max(15px, 2.35vmin);
+      "waste calendar";
+    font-size: clamp(15px, 2.3vmin, 28px);
   }
 
   .k-weather {
@@ -1987,51 +1901,37 @@ a.msg-body:hover .msg-subject {
     width: 5.2em;
     height: 5.2em;
   }
+}
 
-  .k-nav .k-nav-link span,
-  .k-nav .theme span {
-    font-size: 0.8em;
-  }
-
-  .k-nav-link,
-  .k-nav .theme {
-    min-height: 3.2em;
-  }
-
-  .kitchen .clock {
+/* Toppfeltet på 1280 i bredden: dato under klokka og temaknapp uten tekst, så menyen får plass */
+@media (min-width: 861px) and (max-width: 1440px) {
+  .top .clock {
     flex-direction: column;
-    gap: 0.1em;
+    gap: 0.15em;
   }
-}
 
-/* Undersidene i kioskmodus: litt større tekst og trykkflater */
-.shell[data-kiosk] {
-  font-size: max(17px, 2.2vmin);
-  -webkit-tap-highlight-color: transparent;
-}
+  .top .theme span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
 
-.shell[data-kiosk] .nav-link {
-  min-height: 56px;
-}
+  .top .theme {
+    width: 52px;
+    padding: 0;
+    justify-content: center;
+  }
 
-.shell[data-kiosk] .pick,
-.shell[data-kiosk] .subnav-link {
-  min-height: 48px;
-}
-
-/* Pi-en har ikke kraft til uskarphet bak dialoger */
-.shell[data-kiosk] .picker::backdrop {
-  backdrop-filter: none;
+  .nav-link {
+    padding: 0 14px;
+  }
 }
 
 @media (max-width: 860px) {
-  .shell[data-kiosk] .nav-link {
-    min-height: 64px;
-    font-size: 0.85rem;
-  }
-
-  .shell[data-kiosk] .nav-link .icon {
-    width: 26px;
-    height: 26px;
+  .nav-link .icon {
+    width: 24px;
+    height: 24px;
   }
 }

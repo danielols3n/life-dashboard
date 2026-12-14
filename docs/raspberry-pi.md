@@ -1,15 +1,14 @@
 # Kjøkkenskjermen på Raspberry Pi
 
-Oppsett for Raspberry Pi 5 med Waveshare 10,1" DSI-touchskjerm (800×1280, stående som standard). Pi-en kjører dashboardet selv og viser `/kjokken` i Chromium i kioskmodus.
+Oppsett for Raspberry Pi 5 med Waveshare 10,1" DSI-touchskjerm (800×1280, stående som standard). Pi-en kjører hele dashboardet selv og viser det i Chromium i kioskmodus, med alle sidene i menyen.
 
-## Kjøkkenvisningen
+## Hva skjermen viser
 
-`/kjokken` er laget for touch på under en meter:
+Hele dashboardet, tilpasset touch på under en meter:
 
-- Alt får plass uten å rulle, både stående (800×1280) og liggende (1280×800). Størrelsene følger den korteste skjermsiden, så andre skjermer fungerer også.
-- Hvert kort er én stor trykkflate som åpner sin side (vær, avganger, kalender, tømming). Menyen nederst har knapper på minst 64 px.
-- Første gang skjermen åpner `/kjokken`, går den i kioskmodus (huskes i nettleseren). Da går «Hjem» i menyen tilbake til kjøkkenet, og undersidene går tilbake av seg selv etter to minutter uten berøring. Åpne `/` for å slå kioskmodus av igjen.
-- E-post vises ikke på kjøkkenet, siden alle i rommet ser skjermen. Den ligger fortsatt i menyen på undersidene.
+- Oversikten (`/`) får plass uten å rulle, både stående (800×1280) og liggende (1280×800). Størrelsene følger den korteste skjermsiden, så andre skjermer fungerer også. Hvert kort er én stor trykkflate som åpner siden sin.
+- Menyen har Oversikt, Vær, Reise, Kalender, Tømming og E-post. Stående ligger den nederst, innen rekkevidde; liggende ligger den øverst. Knappene er minst 52 px høye.
+- Kioskskriptet åpner `/?kiosk`. Det slår på kioskmodus, som huskes i nettleseren: musepekeren skjules, og undersidene går tilbake til oversikten etter to minutter uten berøring. `/?kiosk=0` slår det av igjen.
 
 ## 1. Skjermen
 
@@ -53,7 +52,7 @@ Raspberry Pi OS bruker Wayland med labwc. Legg dette i `~/.config/labwc/autostar
 /home/pi/life-dashboard/scripts/pi/kiosk.sh &
 ```
 
-Skriptet venter til serveren svarer og åpner `http://localhost:3000/kjokken` i fullskjerm uten adresselinje, sveip-tilbake eller zoom.
+Skriptet venter til serveren svarer og åpner `http://localhost:3000/?kiosk` i fullskjerm uten adresselinje, sveip-tilbake eller zoom.
 
 ## 4. Liggende skjerm
 

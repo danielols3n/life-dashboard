@@ -2,44 +2,45 @@ import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router";
 
 /**
- * Kioskmodus for kjøkkenskjermen. Slås på når skjermen åpner /kjokken og av når den åpner /,
- * og huskes i nettleseren, så Pi-en holder seg i kioskmodus etter omstart.
+ * Kioskmodus for skjermen på Pi-en. Slås på med ?kiosk i adressen (som kioskskriptet åpner)
+ * og av med ?kiosk=0, og huskes i nettleseren. I kioskmodus går undersidene tilbake til
+ * oversikten etter en stund uten berøring, og musepekeren skjules.
  */
 const KEY = "life-dashboard:kiosk";
-export const KIOSK_HOME = "/kjokken";
 
-/** Tilbake til kjøkkenvisningen etter så lang tid uten berøring på en underside. */
+/** Tilbake til oversikten etter så lang tid uten berøring på en underside. */
 const IDLE_MS = 2 * 60_000;
 
 export function useKiosk() {
-  const { pathname } = useLocation();
+  const { search } = useLocation();
   const [kiosk, setKiosk] = useState(false);
 
   useEffect(() => {
+    const param = new URLSearchParams(search).get("kiosk");
     try {
-      if (pathname === KIOSK_HOME) localStorage.setItem(KEY, "1");
-      else if (pathname === "/") localStorage.removeItem(KEY);
+      if (param === "0") localStorage.removeItem(KEY);
+      else if (param !== null) localStorage.setItem(KEY, "1");
       setKiosk(localStorage.getItem(KEY) === "1");
     } catch {
-      setKiosk(pathname === KIOSK_HOME);
+      setKiosk(param !== null && param !== "0");
     }
-  }, [pathname]);
+  }, [search]);
 
   return kiosk;
 }
 
-/** Går tilbake til kjøkkenvisningen når ingen har rørt skjermen på en stund. */
+/** Går tilbake til oversikten når ingen har rørt skjermen på en stund. */
 export function useIdleReturn(enabled: boolean) {
   const navigate = useNavigate();
   const { pathname } = useLocation();
 
   useEffect(() => {
-    if (!enabled || pathname === KIOSK_HOME) return;
+    if (!enabled || pathname === "/") return;
     let timer = setTimeout(back, IDLE_MS);
     function back() {
       // Ikke midt i et søk eller en åpen dialog
       if (document.querySelector("dialog[open]")) return void (timer = setTimeout(back, IDLE_MS));
-      navigate(KIOSK_HOME, { viewTransition: true });
+      navigate("/", { viewTransition: true });
     }
     const reset = () => {
       clearTimeout(timer);

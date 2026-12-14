@@ -1,6 +1,6 @@
 #!/bin/sh
-# Starter Chromium i kioskmodus på kjøkkenvisningen. Kjøres fra ~/.config/labwc/autostart.
-URL="${DASHBOARD_URL:-http://localhost:3000/kjokken}"
+# Starter dashboardet i Chromium i kioskmodus. Kjøres fra ~/.config/labwc/autostart.
+URL="${DASHBOARD_URL:-http://localhost:3000/?kiosk}"
 
 # Vent til serveren svarer (etter omstart bruker den noen sekunder)
 for i in $(seq 1 60); do

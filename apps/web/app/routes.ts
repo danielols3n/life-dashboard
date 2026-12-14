@@ -4,8 +4,6 @@ export default [
   // Felles toppfelt med klokke, navbar og temaknapp
   layout("routes/layout.tsx", [
     index("routes/home.tsx"),
-    // Kjøkkenskjermen (Pi med touch), uten toppfelt
-    route("kjokken", "routes/kitchen.tsx"),
     route("vaer", "routes/weather.tsx"),
     route("reise", "routes/travel.tsx", [
       index("routes/travel-overview.tsx"),
