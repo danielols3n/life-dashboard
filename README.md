@@ -41,6 +41,7 @@ Kalenderadressen gir lesetilgang til hele kalenderen for den som har den, så be
 | Side | Innhold |
 | --- | --- |
 | `/` | Oversikt med vær, avganger, kalender, tømming og e-post (veggskjermen) |
+| `/kjokken` | Kjøkkenskjermen: touch, ingen rulling, tilpasset 800×1280 og 1280×800. Se [docs/raspberry-pi.md](docs/raspberry-pi.md) |
 | `/vaer` | Været neste 24 timer, regn neste 90 minutter fra radar og langtidsvarsel ti dager fram |
 | `/reise` | Avganger og reiseplanlegger, med `/reise/avganger`, `/reise/planlegger` og `/reise/kart` (holdeplasskart) |
 | `/kalender` | Avtaler de neste 14 dagene |

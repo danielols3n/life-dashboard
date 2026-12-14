@@ -11,14 +11,17 @@ const ITEMS: { to: string; label: string; icon: IconName; end?: boolean }[] = [
   { to: "/epost", label: "E-post", icon: "mail" },
 ];
 
-export function Navbar() {
+// På kjøkkenskjermen går første knapp tilbake til kjøkkenvisningen
+const KIOSK_FIRST = { to: "/kjokken", label: "Hjem", icon: "home" as IconName, end: true };
+
+export function Navbar({ kiosk = false }: { kiosk?: boolean }) {
   // Bare antallet uleste; serveren cacher innboksen i et minutt uansett
   const mail = useTool<MailResult>("hent_epost", 60_000, { count: 1 });
   const unread = mail.status === "ok" ? mail.data.unread : 0;
 
   return (
     <nav className="nav" aria-label="Hovedmeny">
-      {ITEMS.map((item) => (
+      {(kiosk ? [KIOSK_FIRST, ...ITEMS.slice(1)] : ITEMS).map((item) => (
         <NavLink key={item.to} to={item.to} end={item.end} viewTransition className="nav-link">
           <Icon name={item.icon} />
           <span className="nav-label">{item.label}</span>

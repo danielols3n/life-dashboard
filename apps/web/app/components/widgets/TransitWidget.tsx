@@ -60,7 +60,7 @@ export function TransitWidget({ show = 7, href }: { show?: number; href?: string
   );
 }
 
-function DepartureRow({ d, now }: { d: Departure; now: Date }) {
+export function DepartureRow({ d, now }: { d: Departure; now: Date }) {
   const mins = Math.floor((new Date(d.at).getTime() - now.getTime()) / 60_000);
   const delay = Math.round((new Date(d.at).getTime() - new Date(d.aimedAt).getTime()) / 60_000);
 

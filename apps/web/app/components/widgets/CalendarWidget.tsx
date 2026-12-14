@@ -58,7 +58,7 @@ export function CalendarWidget({ days = 7, max = 12, href }: { days?: number; ma
   );
 }
 
-function EventRow({ e, now, calendarName }: { e: CalendarEvent; now: Date; calendarName?: string }) {
+export function EventRow({ e, now, calendarName }: { e: CalendarEvent; now: Date; calendarName?: string }) {
   const ongoing = !e.allDay && new Date(e.start).getTime() <= now.getTime();
   const lastDay = e.allDay ? previousDay(e.end) : null;
   const multiDay = lastDay !== null && lastDay !== e.start;
@@ -85,7 +85,7 @@ function EventRow({ e, now, calendarName }: { e: CalendarEvent; now: Date; calen
 }
 
 /** Når avtalen slutter, i millisekunder. Heldagsavtaler varer til midnatt i skjermens tidssone. */
-const endsAt = (e: CalendarEvent) => (e.allDay ? new Date(`${e.end}T00:00:00`).getTime() : new Date(e.end).getTime());
+export const endsAt = (e: CalendarEvent) => (e.allDay ? new Date(`${e.end}T00:00:00`).getTime() : new Date(e.end).getTime());
 
 /** Dagen før en «YYYY-MM-DD»; sluttdatoen i iCal er eksklusiv. */
 const previousDay = (ymd: string) => {
@@ -95,7 +95,7 @@ const previousDay = (ymd: string) => {
 };
 
 /** Grupper per dag. Avtaler som startet tidligere og fortsatt pågår, vises under i dag. */
-function groupByDay(events: CalendarEvent[], now: Date) {
+export function groupByDay(events: CalendarEvent[], now: Date) {
   const today = dayKey(now);
   const groups = new Map<string, CalendarEvent[]>();
   for (const e of events) {

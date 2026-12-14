@@ -1,0 +1,20 @@
+# Kjører dashboardet (react-router-serve) som tjeneste på Pi-en.
+# Installer: sudo cp scripts/pi/life-dashboard.service /etc/systemd/system/
+#            sudo systemctl enable --now life-dashboard
+# Endre User og WorkingDirectory hvis brukeren eller mappen heter noe annet.
+[Unit]
+Description=Life Dashboard
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=pi
+WorkingDirectory=/home/pi/life-dashboard
+ExecStart=/usr/bin/npm start
+Restart=always
+RestartSec=5
+Environment=NODE_ENV=production
+Environment=PORT=3000
+
+[Install]
+WantedBy=multi-user.target
